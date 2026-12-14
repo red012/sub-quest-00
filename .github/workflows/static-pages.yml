@@ -1,0 +1,51 @@
+# 記事Markdownが投稿・更新されたら、静的記事ページとsitemapを
+# 自動生成してコミットするワークフロー。
+#
+# 無限ループ防止：
+# - 起動条件は articles/**.md と scripts/** の変更だけ。
+#   生成物（articles/*.html、sitemap.xml）の変更では起動しない。
+# - 生成物のコミットメッセージに [skip ci] を付ける。
+name: Build static article pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**.md'
+      - 'scripts/**'
+      - '.github/workflows/static-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate static pages
+        run: node scripts/build-static.mjs
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/*.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to generated files."
+            exit 0
+          fi
+          git commit -m "SUB_QUEST 00: 静的記事ページを自動生成 [skip ci]"
+          git push
