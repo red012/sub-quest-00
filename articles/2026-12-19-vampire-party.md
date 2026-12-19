@@ -8,7 +8,7 @@ category: ゲーム
 
 https://www.youtube.com/watch?v=hwqwEZtua5c
 
-poncle公式YouTubeのアナウンストレーラーだ。
+Gematsu公式YouTubeのアナウンストレーラーだ。
 
 ## 無料配布の内容
 
