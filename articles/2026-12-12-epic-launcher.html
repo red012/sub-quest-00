@@ -170,6 +170,41 @@ html[data-theme="dark"] .sq-img-dark{display:block}
   html:not([data-theme]) .sq-img-light{display:none}
   html:not([data-theme]) .sq-img-dark{display:block}
 }
+/* Admin comment (管理者のコメント) in the older bare markup the
+   Writer emitted before inline styles: container > img + img +
+   div(label, text), with no classes or styles of its own. Without
+   these rules the avatar img renders at natural size and crushes
+   the text into a ~2-character column. Newer blocks carry full
+   inline styles and are left untouched via :not([style]). The
+   look matches the top page's .admin-comment bubble. */
+.article-body .sq-admin-comment>img{
+  width:54px;height:68px;flex:0 0 auto;object-fit:contain;
+  background:var(--bg);border:2px solid var(--line-strong);border-radius:12px;
+  box-shadow:var(--shadow-sm);padding:4px;transform:rotate(-3deg);
+}
+.article-body .sq-admin-comment>div:not([style]){
+  position:relative;flex:1;min-width:0;
+  background:var(--surface);border:2px solid var(--line-strong);border-radius:14px;
+  box-shadow:var(--shadow-sm);padding:12px 16px 11px;
+}
+.article-body .sq-admin-comment>div:not([style])::before{
+  content:"";position:absolute;left:-9px;top:22px;width:14px;height:14px;
+  background:var(--surface);border-left:2px solid var(--line-strong);
+  border-bottom:2px solid var(--line-strong);transform:rotate(45deg);
+}
+.article-body .sq-admin-comment>div:not([style])>div:first-child{
+  display:flex;align-items:center;gap:7px;margin:0 0 4px;
+  font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--ink);line-height:1.5;
+}
+.article-body .sq-admin-comment>div:not([style])>div:first-child::before{
+  content:"";width:.55em;height:.55em;background:var(--accent);flex-shrink:0;
+}
+.article-body .sq-admin-comment>div:not([style])>div:last-child{
+  font-size:14.5px;line-height:1.9;color:var(--ink-2);overflow-wrap:break-word;
+}
+@media (max-width:760px){
+  .article-body .sq-admin-comment>img{width:46px;height:58px}
+}
 .article-actions{border-top:1px solid var(--line);margin-top:32px;padding-top:24px}
 .article-actions-row{display:flex;flex-wrap:wrap;gap:12px}
 .btn-share{display:inline-flex;align-items:center;justify-content:center;min-height:40px;
