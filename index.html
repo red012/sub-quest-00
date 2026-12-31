@@ -1108,7 +1108,11 @@
     --vp-shadow:0 18px 40px -18px rgba(43,28,120,.35);
     --vp-shadow-sm:0 8px 22px -10px rgba(43,28,120,.30);
     position:relative; overflow:hidden; isolation:isolate;
-    background:var(--vp-paper); color:var(--vp-ink);
+    /* explicit bright ground + light-only scheme, so the panel
+       never turns translucent / auto-darkened in a dark
+       environment and its dark text stays readable */
+    color-scheme:only light;
+    background:var(--vp-paper); background-color:#f3f1fb; color:var(--vp-ink);
     border:1.5px solid var(--vp-line); border-radius:26px;
     box-shadow:0 28px 64px -36px rgba(43,28,120,.55);
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
@@ -1129,17 +1133,17 @@
     gap:44px; align-items:center; padding:36px 44px 34px;
   }
   .vp-grid>*{min-width:0}
-  /* logo lockup: mark image + wordmark image on the deep indigo
-     pill, exactly as the VPress site header carries the white
-     wordmark on its bright lavender ground */
+  /* logo lockup: mark + wordmark placed bare on the lavender
+     ground (no pill behind them — it floated against the bright
+     panel). The mark keeps its blue→violet gradient untouched;
+     the wordmark artwork is white, so it is rendered black with
+     brightness(0) to read directly on the lavender. */
   .vp-lockup{
-    display:inline-flex; align-items:center; gap:10px;
-    background:var(--vp-dark); border-radius:999px; padding:8px 20px 8px 14px;
-    box-shadow:var(--vp-shadow-sm);
+    display:inline-flex; align-items:center; gap:11px;
   }
   .vp-lockup img{display:block; width:auto}
-  .vp-lockup-mark{height:30px}
-  .vp-lockup-word{height:20px}
+  .vp-lockup-mark{height:34px}
+  .vp-lockup-word{height:23px; filter:brightness(0)}
   .vp-headline{margin:20px 0 0; font-size:clamp(27px,3.4vw,37px); line-height:1.32; font-weight:800; letter-spacing:.01em}
   .vp-headline .vp-squeeze{
     display:inline-block; position:relative; white-space:nowrap;
@@ -1669,9 +1673,9 @@
       </div>
 
       <!-- VPress: this panel alone keeps the adopted VPress site's
-           own design (bright lavender, indigo pill logo, the
-           shrinking video-card compression demo), cut off from
-           the monochrome site around it. -->
+           own design (bright lavender, logo bare on the ground,
+           the shrinking video-card compression demo), cut off
+           from the monochrome site around it. -->
       <div class="vp-world">
         <div class="vp-grid">
           <div>
